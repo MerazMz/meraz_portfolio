@@ -1,36 +1,40 @@
-"use client"
+import { useEffect, useRef } from "react";
+import createGlobe from "cobe";
 
-import { useEffect, useRef } from "react"
-import createGlobe from "cobe"
+export const GLOBE_MARKERS = [
+  { location: [28.6139, 77.209] as [number, number], size: 0.06, color: [0.29, 0.87, 0.5] as [number, number, number] },
+  { location: [40.7128, -74.006] as [number, number], size: 0.06, color: [0.97, 0.44, 0.44] as [number, number, number] },
+  { location: [25.2048, 55.2708] as [number, number], size: 0.06, color: [0.98, 0.57, 0.24] as [number, number, number] },
+  { location: [51.5074, -0.1278] as [number, number], size: 0.06, color: [0.38, 0.65, 0.98] as [number, number, number] },
+];
 
 export default function Globe({ activeLocation }: { activeLocation?: [number, number] | null }) {
-  const canvasRef = useRef<HTMLCanvasElement>(null)
-  const currentPhi = useRef(0)
-  const currentTheta = useRef(0.2)
-  const activeLocationRef = useRef<[number, number] | null>(null)
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const currentPhi = useRef(0);
+  const currentTheta = useRef(0.2);
+  const activeLocationRef = useRef<[number, number] | null>(null);
 
   useEffect(() => {
-    activeLocationRef.current = activeLocation || null
-  }, [activeLocation])
+    activeLocationRef.current = activeLocation || null;
+  }, [activeLocation]);
 
   useEffect(() => {
-    let width = 0
+    const canvas = canvasRef.current;
+    if (!canvas) return;
 
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    let width = canvas.offsetWidth;
     const onResize = () => {
-      if (canvasRef.current) {
-        width = canvasRef.current.offsetWidth
-      }
-    }
+      width = canvas.offsetWidth;
+    };
+    window.addEventListener("resize", onResize, { passive: true });
 
-    window.addEventListener("resize", onResize)
-    onResize()
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    if (!canvasRef.current) return
-
-    const globe = createGlobe(canvasRef.current, {
-      devicePixelRatio: 2,
-      width: width * 2,
-      height: width * 2,
+    const globe = createGlobe(canvas, {
+      devicePixelRatio: dpr,
+      width: width * dpr,
+      height: width * dpr,
       phi: currentPhi.current,
       theta: currentTheta.current,
       dark: 1,
@@ -38,50 +42,46 @@ export default function Globe({ activeLocation }: { activeLocation?: [number, nu
       mapSamples: 16000,
       mapBrightness: 1.8,
       baseColor: [1, 1, 1],
-      markerColor: [1, 0.4, 0],
-      glowColor: [0.2, 0.2, 0.2],
-      markers: [
-        { location: [28.6139, 77.2090], size: 0.06, color: [0, 1, 0] }, // India (green)
-        { location: [40.7128, -74.0060], size: 0.06, color: [1, 0, 0] }, // USA (red)
-        { location: [25.2048, 55.2708], size: 0.06, color: [1, 0.5, 0] }, // UAE (orange)
-        { location: [51.5074, -0.1278], size: 0.06, color: [0, 0.5, 1] }, // UK (blue)
-      ],
-      onRender: (state: any) => {
-        let targetPhi = currentPhi.current;
-        let targetTheta = 0.2; // default theta
+      markerColor: [1, 1, 1],
+      glowColor: [0.1, 0.1, 0.1],
+      markers: GLOBE_MARKERS,
+      onRender: (state: Record<string, number>) => {
+        let targetPhi = currentPhi.current + (reduce ? 0 : 0.0025);
+        let targetTheta = 0.2;
 
         if (activeLocationRef.current) {
           const [lat, lng] = activeLocationRef.current;
-          // Offset phi so the location is centered
           targetPhi = Math.PI - ((lng * Math.PI) / 180 - Math.PI / 2);
           targetTheta = (lat * Math.PI) / 180;
         }
 
-        // Smooth rotation interpolation
-        currentPhi.current += (targetPhi - currentPhi.current) * 0.05;
-        currentTheta.current += (targetTheta - currentTheta.current) * 0.05;
+        currentPhi.current += (targetPhi - currentPhi.current) * (activeLocationRef.current ? 0.06 : 1);
+        currentTheta.current += (targetTheta - currentTheta.current) * 0.06;
 
         state.phi = currentPhi.current;
         state.theta = currentTheta.current;
-        state.width = width * 2
-        state.height = width * 2
+        state.width = width * dpr;
+        state.height = width * dpr;
       },
-    })
+    });
 
-    canvasRef.current.style.opacity = "1"
+    requestAnimationFrame(() => {
+      canvas.style.opacity = "1";
+    });
 
     return () => {
-      globe.destroy()
-      window.removeEventListener("resize", onResize)
-    }
-  }, [])
+      globe.destroy();
+      window.removeEventListener("resize", onResize);
+    };
+  }, []);
 
   return (
-    <div className="w-full max-w-[500px] aspect-square mx-auto">
+    <div className="aspect-square w-full">
       <canvas
         ref={canvasRef}
-        className="w-full h-full opacity-0 transition-opacity duration-1000 rounded-full"
+        className="size-full opacity-0 transition-opacity duration-1000"
+        style={{ contain: "layout paint size" }}
       />
     </div>
-  )
+  );
 }

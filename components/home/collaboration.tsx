@@ -4,117 +4,56 @@
 // This file is licensed under the MIT License.
 // License text available at https://opensource.org/licenses/MIT
 
-import { gsap, Linear } from "gsap";
-import { MutableRefObject, useEffect, useRef, useState } from "react";
-import { ScrollTrigger } from "gsap/dist/ScrollTrigger";
-import { isSmallScreen, NO_MOTION_PREFERENCE_QUERY } from "pages";
+import { Fragment } from "react";
+import { Marquee } from "@/components/ui/marquee";
+import { Reveal } from "@/components/ui/reveal";
 
-const COLLABORATION_STYLE = {
-  SLIDING_TEXT: "opacity-20 text-5xl md:text-7xl font-bold whitespace-nowrap",
-  SECTION:
-    "w-full relative select-none tall:py-36 py-48 section-container flex flex-col",
-  TITLE: "mt-6 md:mt-8 font-medium text-4xl md:text-5xl text-center font-outfit",
-};
+const ROW_ONE = ["User Interface Design", "User Experience Design"];
+const ROW_TWO = ["Full Stack Development", "API Development", "DevOps"];
+
+/** Repeated so one copy is always wider than ultra-wide viewports. */
+function Row({ items }: { items: string[] }) {
+  const repeated = [...items, ...items, ...items];
+  return (
+    <>
+      {repeated.map((item, i) => (
+        <Fragment key={`${item}-${i}`}>
+          <span className="whitespace-nowrap px-4 font-outfit font-semibold tracking-tight text-fg-3 sm:px-6">
+            {item}
+          </span>
+          <span className="text-line-strong" aria-hidden="true">
+            ✦
+          </span>
+        </Fragment>
+      ))}
+    </>
+  );
+}
 
 const CollaborationSection = () => {
-  const quoteRef: MutableRefObject<HTMLDivElement> = useRef(null);
-  const targetSection: MutableRefObject<HTMLDivElement> = useRef(null);
-
-  const [willChange, setwillChange] = useState(false);
-
-  const initTextGradientAnimation = (
-    targetSection: MutableRefObject<HTMLDivElement>
-  ): ScrollTrigger => {
-    const timeline = gsap.timeline({ defaults: { ease: Linear.easeNone } });
-    timeline
-      .from(quoteRef.current, { opacity: 0, duration: 2 })
-      .to(quoteRef.current.querySelector(".text-strong"), {
-        backgroundPositionX: "100%",
-        duration: 1,
-      });
-
-    return ScrollTrigger.create({
-      trigger: targetSection.current,
-      start: "center bottom",
-      end: "center center",
-      scrub: 0,
-      animation: timeline,
-      onToggle: (self) => setwillChange(self.isActive),
-    });
-  };
-
-  const initSlidingTextAnimation = (
-    targetSection: MutableRefObject<HTMLDivElement>
-  ) => {
-    const slidingTl = gsap.timeline({ defaults: { ease: Linear.easeNone } });
-
-    slidingTl
-      .to(targetSection.current.querySelector(".ui-left"), {
-        xPercent: isSmallScreen() ? -500 : -150,
-      })
-      .from(
-        targetSection.current.querySelector(".ui-right"),
-        { xPercent: isSmallScreen() ? -500 : -150 },
-        "<"
-      );
-
-    return ScrollTrigger.create({
-      trigger: targetSection.current,
-      start: "top bottom",
-      end: "bottom top",
-      scrub: 0,
-      animation: slidingTl,
-    });
-  };
-
-  useEffect(() => {
-    const textBgAnimation = initTextGradientAnimation(targetSection);
-    let slidingAnimation: ScrollTrigger | undefined;
-
-    const { matches } = window.matchMedia(NO_MOTION_PREFERENCE_QUERY);
-
-    if (matches) {
-      slidingAnimation = initSlidingTextAnimation(targetSection);
-    }
-
-    return () => {
-      textBgAnimation.kill();
-      slidingAnimation?.kill();
-    };
-  }, [quoteRef, targetSection]);
-
-  const renderSlidingText = (text: string, layoutClasses: string) => (
-    <p className={`${layoutClasses} ${COLLABORATION_STYLE.SLIDING_TEXT}`}>
-      {Array(5)
-        .fill(text)
-        .reduce((str, el) => str.concat(el), "")}
-    </p>
-  );
-
-  const renderTitle = () => (
-    <h1
-      ref={quoteRef}
-      className={`${COLLABORATION_STYLE.TITLE} ${willChange ? "will-change-opacity" : ""
-        }`}
-    >
-      Interested in <span className="text-strong font-bold font-nyght italic">Collaboration</span>
-      ?
-    </h1>
-  );
-
   return (
-    <section className={COLLABORATION_STYLE.SECTION} ref={targetSection}>
-      {renderSlidingText(
-        " User Interface Design  User Experience Design ",
-        "ui-left"
-      )}
+    <section aria-labelledby="collab-title" className="section-space !pb-[clamp(3.5rem,7vw,6rem)] flex flex-col gap-8 overflow-hidden sm:gap-12">
+      <div className="opacity-40" style={{ fontSize: "clamp(2rem, 6vw, 5rem)" }}>
+        <Marquee duration={50}>
+          <Row items={ROW_ONE} />
+        </Marquee>
+      </div>
 
-      {renderTitle()}
+      <Reveal className="section-container text-center">
+        <h2
+          id="collab-title"
+          className="font-outfit font-medium text-fg text-balance"
+          style={{ fontSize: "clamp(2rem, 5vw, 4rem)", lineHeight: 1.08, letterSpacing: "-0.03em" }}
+        >
+          Interested in <span className="font-nyght font-normal italic text-fg-2">collaboration</span>?
+        </h2>
+      </Reveal>
 
-      {renderSlidingText(
-        " Full Stack Development  API Development DevOps",
-        "mt-6 md:mt-8 ui-right"
-      )}
+      <div className="opacity-40" style={{ fontSize: "clamp(2rem, 6vw, 5rem)" }}>
+        <Marquee duration={50} reverse>
+          <Row items={ROW_TWO} />
+        </Marquee>
+      </div>
     </section>
   );
 };

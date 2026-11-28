@@ -1,92 +1,57 @@
-import AnalogClock from "@/components/home/clock";
 import PortfolioCard from "@/components/common/card";
-import Card3 from "@/components/common/card3";
 import Card2 from "@/components/common/card2";
+import Card3 from "@/components/common/card3";
 import Card4 from "@/components/common/card4";
 import Card5 from "@/components/common/card5";
+import ClockCard, { ClockDial } from "@/components/common/clock-card";
+import { Reveal } from "@/components/ui/reveal";
+import { SectionHeading } from "@/components/ui/section-heading";
+import { METADATA } from "../../constants";
+
+// From xl up every cell is placed explicitly so the clock dial can share row 2 with the globe and project cards.
+const cells = [
+  {
+    id: "profile",
+    Component: PortfolioCard,
+    className: "md:row-span-2 lg:col-span-4 xl:col-span-3 xl:col-start-1 xl:row-span-1 xl:row-start-1",
+  },
+  { id: "philosophy", Component: Card2, className: "lg:col-span-8 xl:col-span-6 xl:col-start-4 xl:row-start-1" },
+  { id: "contact", Component: Card3, className: "lg:col-span-4 xl:col-span-3 xl:col-start-10 xl:row-start-1" },
+  { id: "clock", Component: ClockCard, className: "lg:col-span-4 xl:hidden" },
+  { id: "globe", Component: Card4, className: "lg:col-span-6 xl:col-start-1 xl:row-start-2" },
+  { id: "prolance", Component: Card5, className: "md:col-span-2 lg:col-span-6 xl:col-start-7 xl:row-start-2" },
+];
 
 export default function GridLayout() {
-    return (
-        <>
-            {/* ── MOBILE LAYOUT (hidden on lg+) ── */}
-            <div className="flex flex-col gap-4 p-4 lg:hidden">
-                <div className="w-full flex justify-center h-[380px]">
-                    <div className="w-full max-w-sm h-full">
-                        <PortfolioCard />
-                    </div>
-                </div>
-                <div className="w-full relative z-0 h-[380px]">
-                    <Card2 />
-                </div>
-                <div className="w-full flex justify-center h-[380px]">
-                    <div className="w-full max-w-sm h-full">
-                        <Card3 />
-                    </div>
-                </div>
-                <div className="w-full flex justify-center h-[380px]   ">
-                    <div className="w-full max-w-sm h-full">
-                        <Card4 />
-                    </div>
-                </div>
-                <div className="w-full flex justify-center h-[380px]">
-                    <div className="w-full max-w-sm h-full">
-                        <Card5 />
-                    </div>
-                </div>
-            </div>
+  return (
+    <section aria-labelledby="overview-title" className="section-container section-space !pb-0 !pt-8">
+      <SectionHeading
+        id="overview-title"
+        eyebrow="Overview"
+        title={
+          <>
+            Bridging design and <span className="serif-accent">development.</span>
+          </>
+        }
+        description={METADATA.description}
+        className="mb-10 sm:mb-14"
+      />
 
-            {/* ── DESKTOP LAYOUT (hidden below lg) ── */}
-            <div className="relative hidden lg:grid grid-cols-7 grid-rows-11 gap-2 xl:gap-3 2xl:gap-4 h-screen p-4 xl:p-5 2xl:p-6">
+      <div className="grid grid-cols-1 gap-3 sm:gap-4 md:grid-cols-2 lg:grid-cols-12">
+        {cells.map(({ id, Component, className }, i) => (
+          <Reveal key={id} className={`min-w-0 ${className}`} delay={(i % 3) * 0.06}>
+            <Component />
+          </Reveal>
+        ))}
 
-                {/* Card1 */}
-                <div className="col-span-2 row-span-3 flex justify-center">
-                    <div className="w-[90%]">
-                        <PortfolioCard />
-                    </div>
-                </div>
-
-                {/* Card2 */}
-                <div className="col-span-3 row-span-3 col-start-3 relative z-0">
-                    <Card2 />
-                </div>
-
-                {/* Card3 */}
-                <div className="col-span-2 row-span-3 col-start-6 flex justify-center">
-                    <div className="w-[90%]">
-                        <Card3 />
-                    </div>
-                </div>
-
-                {/* Card4 */}
-                <div className="col-start-1 col-end-4 row-span-6 row-start-5 flex justify-center">
-                    <div className="w-[90%]">
-                        <Card4 />
-                    </div>
-                </div>
-
-                {/* Card5 */}
-                <div className="col-start-5 col-end-8 row-span-6 row-start-5 flex justify-center">
-                    <div className="w-[90%]">
-                        <Card5 />
-                    </div>
-                </div>
-
-                {/* CLOCK OVERLAY */}
-                <div className="absolute left-1/2 top-[62%] xl:top-[63%] -translate-x-1/2 -translate-y-1/2 z-20 flex items-center justify-center">
-
-                    {/* Inner Ring */}
-                    <div className="absolute w-[407px] h-[407px] xl:w-[447px] xl:h-[447px] 2xl:w-[487px] 2xl:h-[487px] rounded-full bg-[#1a1a1a] border border-[#676767]"
-                        style={{ clipPath: "inset(0 0% 13% 0%)" }}
-                    />
-
-                    {/* Clock */}
-                    <div className="scale-[1.12] xl:scale-[1.22] 2xl:scale-[1.32] hover:scale-[1.15] xl:hover:scale-[1.25] 2xl:hover:scale-[1.35] transition-all duration-300 relative z-30">
-                        <AnalogClock running={true} smooth={true} />
-                    </div>
-
-                </div>
-
-            </div>
-        </>
-    );
+        <div className="pointer-events-none relative z-20 hidden xl:col-span-12 xl:col-start-1 xl:row-start-2 xl:block">
+          <div className="absolute left-1/2 top-[-0.5rem] -translate-x-1/2 -translate-y-1/2">
+            <Reveal y={0} delay={0.12}>
+              <ClockDial />
+            </Reveal>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
 }

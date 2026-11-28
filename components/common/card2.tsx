@@ -1,143 +1,109 @@
-import React, { useState, useEffect, useRef } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import { useRef, useState } from "react";
+import type { KeyboardEvent } from "react";
+import { motionTokens } from "@/lib/motion";
+import { cn } from "@/utils";
 
-const Card2: React.FC = () => {
+const TAGS = ["Motion", "Type", "Feedback", "Craft"] as const;
+type Tag = (typeof TAGS)[number];
 
-    const [active, setActive] = useState("Motion");
-    const [displayed, setDisplayed] = useState("Motion"); // lags behind for fade
-    const [fading, setFading] = useState(false);
+const content: Record<Tag, { title: string; desc: string }> = {
+  Motion: { title: "Micro-interactions", desc: "Subtle movement that confirms intent, never distracting." },
+  Type: { title: "Typography", desc: "Clean hierarchy and rhythm for effortless scanning." },
+  Feedback: { title: "Responsiveness", desc: "Every hover, click, and focus gets a crisp response." },
+  Craft: { title: "Attention to detail", desc: "Polish lives in the edges: spacing, timing, and states." },
+};
 
-    // Colour per tag — used via inline style so Tailwind purge isn't an issue
-    const tagColor: Record<string, string> = {
-        Motion: "#c084fc",   // purple-400
-        Type: "#38bdf8",     // sky-400
-        Feedback: "#4ade80", // green-400
-        Craft: "#fb923c",    // orange-400
-    };
+const Card2 = () => {
+  const [active, setActive] = useState<Tag>("Motion");
+  const id = "philosophy";
+  const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
-    const content: Record<string, { title: string; desc: string }> = {
-        Motion: {
-            title: "Micro-interactions",
-            desc: "Subtle movement that confirms intent — never distracting."
-        },
-        Type: {
-            title: "Typography",
-            desc: "Clean hierarchy and rhythm for effortless scanning."
-        },
-        Feedback: {
-            title: "Responsiveness",
-            desc: "Every hover, click, and focus gets a crisp response."
-        },
-        Craft: {
-            title: "Attention to detail",
-            desc: "Polish lives in the edges: spacing, timing, and states."
-        }
-    };
+  const onKeyDown = (e: KeyboardEvent<HTMLButtonElement>, index: number) => {
+    const dir = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+    if (!dir) return;
+    e.preventDefault();
+    const next = (index + dir + TAGS.length) % TAGS.length;
+    setActive(TAGS[next]);
+    tabRefs.current[next]?.focus();
+  };
 
-    const handleClick = (tag: string) => {
-        if (tag === active) return;
-        setFading(true);
-        setTimeout(() => {
-            setActive(tag);
-            setDisplayed(tag);
-            setFading(false);
-        }, 180);
-    };
+  return (
+    <article className="card-surface flex h-full flex-col justify-between gap-8 p-5 sm:p-7 lg:flex-row lg:items-stretch xl:gap-6 xl:pb-40">
+      <div className="flex max-w-sm flex-col">
+        <p className="eyebrow">Detail-driven UI</p>
+        <h3 className="mt-5 font-outfit text-[1.75rem] font-semibold leading-[1.1] tracking-tight text-fg sm:text-[2rem]">
+          Interfaces
+          <span className="block font-nyght font-normal italic text-fg-2">you can feel.</span>
+        </h3>
+        <p className="mt-4 text-sm leading-relaxed text-fg-3 text-pretty">
+          I strive to create digital experiences that feel organic and human, where every pixel has a purpose.
+        </p>
+      </div>
 
-    return (
-        <div className="relative w-full h-full bg-neutral-900 border-[#676767] border group hover:border-gray-300 transition-all duration-300 cursor-pointer rounded-3xl p-8 overflow-hidden text-white">
-
-            {/* TOP SECTION */}
-            <div className="flex justify-between items-start">
-
-                {/* LEFT */}
-                <div className="max-w-md">
-                    <div className="flex items-center gap-3 text-[10px] tracking-wide font-outfit text-[#676767] mb-6">
-                        <div className="w-5 h-5 rounded-full border border-neutral-700 flex items-center justify-center">
-                            <svg width="12" height="12" fill="none" stroke="currentColor">
-                                <path d="M3 3l6 3-6 3V3z" />
-                            </svg>
-                        </div>
-                        DETAIL-DRIVEN UI
-                    </div>
-
-                    <h1 className="text-2xl font-bold font-outfit">
-                        Interfaces
-                    </h1>
-
-                    <p className="text-xl italic font-nyght text-neutral-500">
-                        you can feel.
-                    </p>
-
-                    <p className="mt-4 text-[11px] font-outfit text-[#676767] text-neutral-400 max-w-sm">
-                        I strive to create digital experiences that feel<br />
-                        organic and human, where every pixel has a purpose.
-                    </p>
-                </div>
-
-                {/* RIGHT */}
-                <div className="text-right">
-
-                    <div className="group">
-                        <div className="text-[12px] text-[#676767] font-outfit font-[100] mb-4 tracking-widest group-hover:text-gray-300 transition-colors duration-300">
-                            PHILOSOPHY ✦
-                        </div>
-                    </div>
-
-                    {/* Tag buttons */}
-                    <div className="flex gap-2 justify-end mb-6 flex-wrap">
-                        {["Motion", "Type", "Feedback", "Craft"].map((tag) => {
-                            const isActive = active === tag;
-                            const color = tagColor[tag];
-                            return (
-                                <div
-                                    key={tag}
-                                    onClick={() => handleClick(tag)}
-                                    className="px-3 py-1 text-[9px] rounded-full border cursor-pointer"
-                                    style={{
-                                        borderColor: isActive ? color : "#404040",
-                                        color: isActive ? color : "#d4d4d4",
-                                        transition: "border-color 250ms ease, color 250ms ease",
-                                    }}
-                                    onMouseEnter={(e) => {
-                                        if (!isActive) {
-                                            (e.currentTarget as HTMLElement).style.borderColor = color;
-                                            (e.currentTarget as HTMLElement).style.color = color;
-                                        }
-                                    }}
-                                    onMouseLeave={(e) => {
-                                        if (!isActive) {
-                                            (e.currentTarget as HTMLElement).style.borderColor = "#404040";
-                                            (e.currentTarget as HTMLElement).style.color = "#d4d4d4";
-                                        }
-                                    }}
-                                >
-                                    {tag}
-                                </div>
-                            );
-                        })}
-                    </div>
-
-                    {/* Animated text */}
-                    <div
-                        style={{
-                            opacity: fading ? 0 : 1,
-                            transform: fading ? "translateY(4px)" : "translateY(0)",
-                            transition: "opacity 180ms ease, transform 180ms ease",
-                        }}
-                    >
-                        <p className="font-semibold text-[15px]">
-                            {content[displayed].title}
-                        </p>
-                        <p className="text-[10px] text-neutral-500 max-w-xs ml-auto mt-1">
-                            {content[displayed].desc}
-                        </p>
-                    </div>
-
-                </div>
-
-            </div>
+      <div className="flex w-full flex-col gap-5 lg:max-w-[20rem] lg:justify-between xl:w-[16.5rem] xl:flex-none">
+        <p className="eyebrow lg:justify-end">Philosophy ✦</p>
+        <div
+          role="tablist"
+          aria-label="Design philosophy"
+          className="grid grid-cols-4 gap-0.5 rounded-full border border-line bg-black p-1"
+        >
+          {TAGS.map((tag, i) => {
+            const isActive = active === tag;
+            return (
+              <button
+                key={tag}
+                ref={(el) => {
+                  tabRefs.current[i] = el;
+                }}
+                id={`${id}-tab-${tag}`}
+                role="tab"
+                type="button"
+                aria-selected={isActive}
+                aria-controls={`${id}-panel`}
+                tabIndex={isActive ? 0 : -1}
+                onClick={() => setActive(tag)}
+                onKeyDown={(e) => onKeyDown(e, i)}
+                className={cn(
+                  "relative h-9 rounded-full px-1 font-outfit text-xs transition-colors duration-200 sm:text-[13px]",
+                  isActive ? "text-black" : "text-fg-3 fine:hover:text-fg"
+                )}
+              >
+                {isActive && (
+                  <motion.span
+                    layoutId={`${id}-highlight`}
+                    className="absolute inset-0 rounded-full bg-fg"
+                    transition={motionTokens.spring.morph}
+                    aria-hidden="true"
+                  />
+                )}
+                <span className="relative">{tag}</span>
+              </button>
+            );
+          })}
         </div>
-    );
+        <div
+          id={`${id}-panel`}
+          role="tabpanel"
+          aria-labelledby={`${id}-tab-${active}`}
+          className="relative min-h-[4.5rem] lg:text-right"
+        >
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.div
+              key={active}
+              initial={{ opacity: 0, y: 6, filter: "blur(4px)" }}
+              animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+              exit={{ opacity: 0, y: -6, filter: "blur(4px)", transition: { duration: motionTokens.duration.exit } }}
+              transition={{ duration: motionTokens.duration.considered, ease: motionTokens.ease.standard }}
+            >
+              <p className="font-outfit text-base font-medium text-fg">{content[active].title}</p>
+              <p className="mt-1 text-sm leading-relaxed text-fg-3">{content[active].desc}</p>
+            </motion.div>
+          </AnimatePresence>
+        </div>
+      </div>
+    </article>
+  );
 };
 
 export default Card2;

@@ -4,37 +4,19 @@
 // This file is licensed under the MIT License.
 // License text available at https://opensource.org/licenses/MIT
 
-import { NO_MOTION_PREFERENCE_QUERY } from "pages";
-import { useEffect, useState } from "react";
+import { motion, useReducedMotion, useScroll, useSpring } from "framer-motion";
 
 const ProgressIndicator = () => {
-  const [progress, setProgress] = useState(0);
-
-  const calculateProgress = () => {
-    const winScroll =
-      document.body.scrollTop || document.documentElement.scrollTop;
-    const height =
-      document.documentElement.scrollHeight -
-      document.documentElement.clientHeight;
-    const scrolled = winScroll / height;
-    setProgress(scrolled);
-  };
-
-  useEffect(() => {
-    const { matches } = window.matchMedia(NO_MOTION_PREFERENCE_QUERY);
-
-    matches && window.addEventListener("scroll", calculateProgress);
-
-    return () => window.removeEventListener("scroll", calculateProgress);
-  }, [progress]);
+  const { scrollYProgress } = useScroll();
+  const reduce = useReducedMotion();
+  const smooth = useSpring(scrollYProgress, { stiffness: 220, damping: 40, restDelta: 0.001 });
 
   return (
-    <div className="progress w-full fixed top-0 z-50">
-      <div
-        className="progress-bar"
-        style={{ transform: `scaleX(${progress})` }}
-      ></div>
-    </div>
+    <motion.div
+      aria-hidden="true"
+      className="fixed inset-x-0 top-0 z-[60] h-0.5 origin-left bg-fg opacity-80"
+      style={{ scaleX: reduce ? scrollYProgress : smooth }}
+    />
   );
 };
 
