@@ -46,8 +46,8 @@
   --success: #4ade80;
 
   --header-height: 4.5rem;
-  --gutter: clamp(1rem, 4vw, 3rem);
-  --container: 80rem;
+  --gutter: clamp(0.625rem, 1.25vw, 1rem);
+  --container: 94rem;
 }
 
 @layer base {
@@ -116,7 +116,7 @@
     padding-inline: var(--gutter);
 
     @media (min-width: 1920px) {
-      --container: 90rem;
+      --container: 108rem;
     }
   }
 

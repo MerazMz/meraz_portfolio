@@ -27,7 +27,11 @@ const PortfolioCard = () => {
       </header>
 
       <div className="relative my-5 flex min-h-[13rem] flex-1 items-center justify-center sm:min-h-[15rem]">
-        <ProfileCube className="aspect-square h-full max-h-[19rem] w-full max-w-[19rem] md:max-h-[22rem] md:max-w-[22rem]" />
+        <div
+          className="pointer-events-none absolute left-1/2 top-[52%] size-[min(72%,13rem)] -translate-x-1/2 -translate-y-1/2 rounded-full bg-white/20 blur-[48px]"
+          aria-hidden="true"
+        />
+        <ProfileCube className="relative aspect-square h-full max-h-[19rem] w-full max-w-[19rem] drop-shadow-[0_0_36px_rgba(255,255,255,0.28)] md:max-h-[22rem] md:max-w-[22rem]" />
       </div>
 
       <div className="flex justify-end gap-1">

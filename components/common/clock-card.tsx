@@ -24,7 +24,7 @@ const ClockCard = () => {
 export const ClockDial = () => (
   <div className="rounded-full bg-bg p-2.5">
     <div className="rounded-full border border-line bg-[radial-gradient(circle_at_50%_30%,var(--surface-raised),var(--background)_70%)] p-3 shadow-[0_24px_60px_-24px_rgba(0,0,0,0.9),inset_0_1px_0_rgba(255,255,255,0.06)]">
-      <AnalogClock id="overview-dial" smooth className="block aspect-square w-[15rem] 2xl:w-[16.5rem]" />
+      <AnalogClock id="overview-dial" smooth className="block aspect-square w-[18.25rem] 2xl:w-[20.5rem]" />
     </div>
   </div>
 );

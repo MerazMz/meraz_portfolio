@@ -27,8 +27,8 @@ const QuoteSection = () => {
 
     const trigger = ScrollTrigger.create({
       trigger: targetSection.current,
-      start: "center bottom",
-      end: "center center",
+      start: "top center",
+      end: "bottom center",
       scrub: 0,
       animation: timeline,
     });
@@ -40,18 +40,19 @@ const QuoteSection = () => {
   }, []);
 
   return (
-    <section
-      ref={targetSection}
-      aria-label="Philosophy"
-      className="section-container flex min-h-[40svh] w-full items-center justify-center py-12 md:min-h-[50svh]"
-    >
-      <p
-        ref={quoteRef}
-        className="max-w-[18ch] text-center font-outfit font-medium text-fg text-balance"
-        style={{ fontSize: "clamp(2rem, 5.6vw, 4.5rem)", lineHeight: 1.08, letterSpacing: "-0.03em" }}
-      >
-        I have a <span className="text-strong font-nyght font-normal italic">strong obsession</span> for attention to detail.
-      </p>
+    <section ref={targetSection} aria-label="Philosophy" className="relative h-[160vh] md:h-[180vh] lg:h-[200vh]">
+      <div className="sticky top-0 z-20 flex h-[100svh] w-full items-center justify-center bg-bg">
+        <div className="section-container flex w-full justify-center px-[var(--gutter)]">
+          <p
+            ref={quoteRef}
+            className="max-w-[18ch] text-center font-outfit font-medium text-fg text-balance"
+            style={{ fontSize: "clamp(2rem, 5.6vw, 4.5rem)", lineHeight: 1.08, letterSpacing: "-0.03em" }}
+          >
+            I have a <span className="text-strong font-nyght font-normal italic">strong obsession</span> for attention to
+            detail.
+          </p>
+        </div>
+      </div>
     </section>
   );
 };

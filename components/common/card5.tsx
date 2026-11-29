@@ -1,4 +1,7 @@
-import { Android } from "./iphone";
+import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform, type MotionValue } from "framer-motion";
+import type { StaticImageData } from "next/image";
+import { useRef } from "react";
+import { IPhone } from "./iphone";
 import { ArrowUpRightIcon } from "@/components/ui/icons";
 import { PROJECTS } from "../../constants";
 import prolance1 from "../../public/prolance1.jpeg";
@@ -7,9 +10,36 @@ import prolance3 from "../../public/prolance3.jpeg";
 
 const prolance = PROJECTS.find((p) => p.name === "Prolance");
 
+/** Fanned start pose per phone; every value eases to 0 so the three end level and upright. */
+const PHONES: { src: StaticImageData; from: { x: string; y: string; rotate: number } }[] = [
+  { src: prolance2, from: { x: "18%", y: "42%", rotate: -14 } },
+  { src: prolance1, from: { x: "0%", y: "26%", rotate: 0 } },
+  { src: prolance3, from: { x: "-18%", y: "42%", rotate: 14 } },
+];
+
+function RisingPhone({ src, from, progress }: { src: StaticImageData; from: (typeof PHONES)[number]["from"]; progress: MotionValue<number> }) {
+  const x = useTransform(progress, [0, 1], [from.x, "0%"]);
+  const y = useTransform(progress, [0, 1], [from.y, "0%"]);
+  const rotate = useTransform(progress, [0, 1], [from.rotate, 0]);
+
+  return (
+    <motion.div className="w-[26%] max-w-[10.5rem] origin-bottom will-change-transform" style={{ x, y, rotate }}>
+      <IPhone src={src} />
+    </motion.div>
+  );
+}
+
 const Card5 = () => {
+  const ref = useRef<HTMLAnchorElement>(null);
+  const reduce = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 95%", "center 55%"] });
+  const smooth = useSpring(scrollYProgress, { stiffness: 120, damping: 24, mass: 0.6 });
+  const settled = useMotionValue(1);
+  const progress = reduce ? settled : smooth;
+
   return (
     <a
+      ref={ref}
       href={prolance?.url}
       target="_blank"
       rel="noreferrer"
@@ -31,16 +61,14 @@ const Card5 = () => {
         </span>
       </div>
 
-      <div className="relative mt-auto h-[11rem] overflow-hidden sm:h-[13rem] lg:h-[14rem]" aria-hidden="true">
-        <div className="absolute left-[14%] top-[26%] w-[24%] max-w-[9.5rem] -rotate-[14deg] opacity-80 transition-transform duration-500 ease-standard fine:group-hover:-translate-y-2 fine:group-hover:-rotate-[16deg]">
-          <Android src={prolance2.src} screenId="prolance-2" />
-        </div>
-        <div className="absolute left-[38%] top-[10%] z-10 w-[24%] max-w-[11.5rem] transition-transform duration-500 ease-standard sm:left-[37%] sm:w-[26%] fine:group-hover:-translate-y-3">
-          <Android src={prolance1.src} screenId="prolance-1" />
-        </div>
-        <div className="absolute right-[14%] top-[26%] w-[24%] max-w-[9.5rem] rotate-[14deg] opacity-80 transition-transform duration-500 ease-standard fine:group-hover:-translate-y-2 fine:group-hover:rotate-[16deg]">
-          <Android src={prolance3.src} screenId="prolance-3" />
-        </div>
+      <div
+        className="relative mt-auto flex h-[12rem] items-start justify-center gap-[3%] overflow-hidden px-[4%] pt-3 sm:h-[14rem] lg:h-[15.5rem]"
+        aria-hidden="true"
+      >
+        {PHONES.map((phone) => (
+          <RisingPhone key={phone.src.src} src={phone.src} from={phone.from} progress={progress} />
+        ))}
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-surface to-transparent" />
       </div>
     </a>
   );

@@ -1,83 +1,110 @@
-import { ButtonLink } from "@/components/ui/button";
-import { CopyEmail } from "@/components/ui/copy-email";
-import { ArrowUpIcon, ArrowUpRightIcon, SOCIAL_ICONS, SOCIAL_LABELS } from "@/components/ui/icons";
-import { Reveal } from "@/components/ui/reveal";
+import { ArrowUpRightIcon, SOCIAL_ICONS, SOCIAL_LABELS } from "@/components/ui/icons";
+import { Signature } from "@/components/ui/signature";
 import { useIndiaTime } from "@/hooks/useIndiaTime";
-import { EMAIL, MENULINKS, RESUME_URL, SOCIAL_LINKS } from "../../constants";
+import { MENULINKS, PROJECTS, RESUME_URL, SOCIAL_LINKS } from "../../constants";
+
+type FooterLink = { label: string; href: string; external?: boolean };
+
+const COLUMNS: { title: string; links: FooterLink[] }[] = [
+  {
+    title: "General",
+    links: MENULINKS.map((l) => ({ label: l.name, href: `#${l.ref}` })),
+  },
+  {
+    title: "Projects",
+    links: PROJECTS.slice(0, 5).map((p) => ({ label: p.name.split(" — ")[0], href: p.url, external: true })),
+  },
+  {
+    title: "Connect",
+    links: [
+      { label: "Resume", href: RESUME_URL, external: true },
+      { label: "GitHub", href: SOCIAL_LINKS.github, external: true },
+      { label: "LinkedIn", href: SOCIAL_LINKS.linkedin, external: true },
+      { label: "LeetCode", href: SOCIAL_LINKS.leetcode, external: true },
+    ],
+  },
+];
+
+function FooterLinkItem({ link, featured }: { link: FooterLink; featured?: boolean }) {
+  return (
+    <a
+      href={link.href}
+      {...(link.external ? { target: "_blank", rel: "noreferrer" } : {})}
+      className="group/link inline-flex items-center gap-1.5 font-outfit text-[15px] font-medium text-fg-2 transition-colors duration-200 fine:hover:text-fg"
+    >
+      <span className={featured ? "underline decoration-line-strong underline-offset-4" : undefined}>{link.label}</span>
+      {featured ? (
+        <ArrowUpRightIcon size={13} className="text-fg-3 transition-transform duration-200 fine:group-hover/link:-translate-y-0.5 fine:group-hover/link:translate-x-0.5" />
+      ) : null}
+    </a>
+  );
+}
 
 const Footer = () => {
   const time = useIndiaTime();
 
   return (
-    <footer id={MENULINKS[4].ref} className="relative w-full border-t border-line bg-bg">
-      <div className="section-container section-space flex flex-col items-center text-center">
-        <Reveal className="flex flex-col items-center">
-          <p className="eyebrow">
-            <span className="size-1.5 rounded-full bg-success" aria-hidden="true" />
-            Available for work
-          </p>
-          <h2
-            className="mt-6 font-outfit font-semibold text-fg text-balance"
-            style={{ fontSize: "clamp(2.25rem, 7vw, 5.5rem)", lineHeight: 1, letterSpacing: "-0.04em" }}
-          >
-            Got a project in mind?
-            <span className="mt-1 block font-nyght font-normal italic tracking-[-0.02em] text-fg-2">
-              Let&apos;s make it happen.
+    <footer id={MENULINKS[4].ref} className="relative w-full bg-bg">
+      <div className="section-container pb-8">
+        <div className="overflow-hidden rounded-surface border border-line-subtle bg-surface p-6 sm:p-8 lg:p-10">
+        <div className="grid gap-10 lg:grid-cols-[minmax(0,1.35fr)_repeat(3,minmax(0,1fr))] lg:gap-8">
+          <div className="max-w-md">
+            <Signature
+              text="Meraj Haque"
+              color="#f5f5f5"
+              fontSize={44}
+              lineWeight={0.85}
+              duration={1.1}
+              inView
+              className="h-auto max-w-full"
+            />
+            <span className="sr-only">Meraj Haque</span>
+            <p className="mt-2 text-sm leading-relaxed text-fg-3 text-pretty">
+              Building digital experiences that matter, one line of code at a time. Crafting interfaces that feel alive
+              and turning ideas into products people enjoy using.
+            </p>
+          </div>
+
+          {COLUMNS.map((col) => (
+            <nav key={col.title} aria-label={col.title}>
+              <p className="font-outfit text-sm text-fg-3">{col.title}</p>
+              <ul className="mt-5 flex flex-col gap-3">
+                {col.links.map((link, i) => (
+                  <li key={link.label}>
+                    <FooterLinkItem link={link} featured={col.title === "Projects" && i === 0} />
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          ))}
+        </div>
+
+        <div className="mt-10 flex flex-col items-center gap-4 border-t border-line-subtle pt-8 sm:flex-row sm:justify-between">
+          <p className="font-outfit text-xs uppercase tracking-[0.12em] text-fg-3">
+            © {new Date().getFullYear()} Meraj Haque. All rights reserved.
+            <span className="ml-2 normal-case tracking-normal tabular-nums" suppressHydrationWarning>
+              {time ? `· ${time} IST` : ""}
             </span>
-          </h2>
-        </Reveal>
-
-        <Reveal delay={0.1} className="mt-10 flex w-full flex-col items-stretch justify-center gap-2.5 xs:w-auto xs:flex-row xs:items-center">
-          <ButtonLink href={`mailto:${EMAIL}`} size="lg">
-            Let&apos;s talk
-            <ArrowUpRightIcon size={16} className="transition-transform duration-200 fine:group-hover/button:-translate-y-0.5 fine:group-hover/button:translate-x-0.5" />
-          </ButtonLink>
-          <CopyEmail email={EMAIL} size="lg" />
-        </Reveal>
-
-        <ul className="mt-8 flex flex-wrap items-center justify-center gap-2" aria-label="Social profiles">
-          {Object.entries(SOCIAL_LINKS).map(([key, url]) => {
-            const Icon = SOCIAL_ICONS[key];
-            return (
-              <li key={key}>
-                <a
-                  href={url}
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label={SOCIAL_LABELS[key]}
-                  className="press grid size-11 place-items-center rounded-full border border-line text-fg-3 transition-colors duration-200 fine:hover:border-line-strong fine:hover:text-fg"
-                >
-                  {Icon ? <Icon size={18} /> : null}
-                </a>
-              </li>
-            );
-          })}
-        </ul>
-      </div>
-
-      <div className="border-t border-line-subtle">
-        <div className="section-container flex flex-col items-center gap-5 py-6 text-center sm:flex-row sm:justify-between sm:text-left">
-          <div>
-            <p className="font-outfit text-lg font-semibold leading-tight text-fg">
-              Meraj <span className="font-nyght font-normal italic text-fg-2">Haque</span>
-            </p>
-            <p className="mt-1 font-outfit text-xs text-fg-3">
-              © {new Date().getFullYear()} · Designed &amp; developed with <span aria-label="love">❤️</span> ·{" "}
-              <span className="tabular-nums" suppressHydrationWarning>
-                {time ? `${time} IST` : "IST"}
-              </span>
-            </p>
-          </div>
-
-          <div className="flex items-center gap-2">
-            <ButtonLink href={RESUME_URL} target="_blank" rel="noreferrer" variant="secondary" size="sm">
-              Resume
-            </ButtonLink>
-            <ButtonLink href="#home" variant="ghost" size="sm" aria-label="Back to top">
-              Top
-              <ArrowUpIcon size={14} />
-            </ButtonLink>
-          </div>
+          </p>
+          <ul className="flex items-center gap-1" aria-label="Social profiles">
+            {Object.entries(SOCIAL_LINKS).map(([key, url]) => {
+              const Icon = SOCIAL_ICONS[key];
+              return (
+                <li key={key}>
+                  <a
+                    href={url}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label={SOCIAL_LABELS[key]}
+                    className="press grid size-9 place-items-center rounded-full text-fg-3 transition-colors duration-200 fine:hover:text-fg"
+                  >
+                    {Icon ? <Icon size={18} /> : null}
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
         </div>
       </div>
     </footer>

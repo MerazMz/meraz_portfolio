@@ -40,6 +40,7 @@ module.exports = {
         sans: ["var(--font-outfit)", "ui-sans-serif", "system-ui", "sans-serif"],
         outfit: ["var(--font-outfit)", "ui-sans-serif", "system-ui", "sans-serif"],
         nyght: ['"Nyght Serif"', "Georgia", "ui-serif", "serif"],
+        display: ["var(--font-display)", "var(--font-outfit)", "ui-sans-serif", "sans-serif"],
       },
       borderRadius: {
         control: "14px",

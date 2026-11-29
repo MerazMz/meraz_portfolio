@@ -7,7 +7,7 @@
 import "lenis/dist/lenis.css";
 import "../styles/globals.scss";
 import type { AppProps } from "next/app";
-import { Outfit } from "next/font/google";
+import { Krona_One, Outfit } from "next/font/google";
 import { MotionConfig } from "framer-motion";
 import { useSmoothScroll } from "@/hooks/useSmoothScroll";
 import Cursor from "@/components/common/cursor";
@@ -18,6 +18,13 @@ const outfit = Outfit({
   variable: "--font-outfit",
 });
 
+const display = Krona_One({
+  subsets: ["latin"],
+  weight: "400",
+  display: "swap",
+  variable: "--font-display",
+});
+
 function MyApp({ Component, pageProps }: AppProps) {
   useSmoothScroll();
 
@@ -26,6 +33,7 @@ function MyApp({ Component, pageProps }: AppProps) {
       <style jsx global>{`
         :root {
           --font-outfit: ${outfit.style.fontFamily};
+          --font-display: ${display.style.fontFamily};
         }
       `}</style>
       <MotionConfig reducedMotion="user">

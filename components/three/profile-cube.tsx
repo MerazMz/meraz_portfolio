@@ -149,12 +149,12 @@ function ShufflingCube({ animate }: { animate: boolean }) {
             position={pos}
           >
             <meshPhysicalMaterial
-              color="#111111"
-              metalness={0.85}
+              color="#38383d"
+              metalness={0.6}
               roughness={0.22}
               clearcoat={1}
               clearcoatRoughness={0.08}
-              envMapIntensity={1.4}
+              envMapIntensity={1.75}
             />
           </RoundedBox>
         ))}
@@ -177,7 +177,7 @@ export default function ProfileCube({ className }: { className?: string }) {
   return (
     <div className={className} role="img" aria-label="Interactive 3D cube, drag to rotate" data-cursor="hover">
       <Canvas className="!h-full !w-full touch-none" camera={{ position: [0, 0, 2.9], fov: 40 }} dpr={[1, 2]} gl={{ alpha: true, antialias: true }}>
-        <ambientLight intensity={0.2} />
+        <ambientLight intensity={0.35} />
         <directionalLight position={[4, 5, 6]} intensity={1.2} />
         <Environment resolution={256}>
           <Lightformer form="rect" intensity={3} position={[0, 4, 2]} scale={[6, 1.2, 1]} rotation-x={Math.PI / 2} />

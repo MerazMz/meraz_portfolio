@@ -29,7 +29,7 @@ const Card2 = () => {
   };
 
   return (
-    <article className="card-surface flex h-full flex-col justify-between gap-8 p-5 sm:p-7 lg:flex-row lg:items-stretch xl:gap-6 xl:pb-40">
+    <article className="card-surface relative flex h-full flex-col gap-8 p-5 sm:p-7 lg:flex-row lg:items-start xl:min-h-[20rem] xl:pb-40 2xl:pb-44">
       <div className="flex max-w-sm flex-col">
         <p className="eyebrow">Detail-driven UI</p>
         <h3 className="mt-5 font-outfit text-[1.75rem] font-semibold leading-[1.1] tracking-tight text-fg sm:text-[2rem]">
@@ -41,12 +41,12 @@ const Card2 = () => {
         </p>
       </div>
 
-      <div className="flex w-full flex-col gap-5 lg:max-w-[20rem] lg:justify-between xl:w-[16.5rem] xl:flex-none">
+      <div className="flex w-full flex-col items-start gap-3 lg:max-w-[20rem] lg:ml-auto lg:items-end sm:gap-2.5 xl:absolute xl:right-6 xl:top-6 xl:w-[16.5rem]">
         <p className="eyebrow lg:justify-end">Philosophy ✦</p>
         <div
           role="tablist"
           aria-label="Design philosophy"
-          className="grid grid-cols-4 gap-0.5 rounded-full border border-line bg-black p-1"
+          className="inline-flex gap-0.5 self-start rounded-full border border-line bg-black p-0.5 lg:self-end"
         >
           {TAGS.map((tag, i) => {
             const isActive = active === tag;
@@ -65,7 +65,7 @@ const Card2 = () => {
                 onClick={() => setActive(tag)}
                 onKeyDown={(e) => onKeyDown(e, i)}
                 className={cn(
-                  "relative h-9 rounded-full px-1 font-outfit text-xs transition-colors duration-200 sm:text-[13px]",
+                  "relative h-7 rounded-full px-2.5 font-outfit text-[11px] transition-colors duration-200",
                   isActive ? "text-black" : "text-fg-3 fine:hover:text-fg"
                 )}
               >
@@ -86,7 +86,7 @@ const Card2 = () => {
           id={`${id}-panel`}
           role="tabpanel"
           aria-labelledby={`${id}-tab-${active}`}
-          className="relative min-h-[4.5rem] lg:text-right"
+          className="relative w-full min-h-[3.75rem] text-left lg:text-right"
         >
           <AnimatePresence mode="wait" initial={false}>
             <motion.div
