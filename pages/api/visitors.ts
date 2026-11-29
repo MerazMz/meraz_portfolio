@@ -1,10 +1,13 @@
 import { Redis } from "@upstash/redis";
 import type { NextApiRequest, NextApiResponse } from "next";
 
-const redis = new Redis({
-  url: process.env.UPSTASH_REDIS_REST_URL!,
-  token: process.env.UPSTASH_REDIS_REST_TOKEN!,
-});
+const redis =
+  process.env.UPSTASH_REDIS_REST_URL && process.env.UPSTASH_REDIS_REST_TOKEN
+    ? new Redis({
+        url: process.env.UPSTASH_REDIS_REST_URL,
+        token: process.env.UPSTASH_REDIS_REST_TOKEN,
+      })
+    : null;
 
 const VISITOR_COUNT_KEY = "portfolio:visitor_count";
 const VISITOR_SET_KEY = "portfolio:visitor_ids";
@@ -28,6 +31,10 @@ export default async function handler(
 
   if (req.method === "OPTIONS") {
     return res.status(200).end();
+  }
+
+  if (!redis) {
+    return res.status(200).json({ count: null });
   }
 
   try {

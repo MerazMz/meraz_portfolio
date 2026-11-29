@@ -1,88 +1,87 @@
-// Copyright Ayush Singh 2021,2022. All Rights Reserved.
-// Project: folio
-// Author contact: https://www.linkedin.com/in/alphaayush/
-// This file is licensed under the MIT License.
-// License text available at https://opensource.org/licenses/MIT
+import { motion, useMotionValue, useSpring } from "framer-motion";
+import { useEffect, useState } from "react";
+import { useMediaQuery } from "@/hooks/useViewport";
+import { prefersMotion } from "@/lib/motion";
+import { cn } from "@/utils";
 
-import styles from "./Cursor.module.scss";
-import { MutableRefObject, useEffect, useRef } from "react";
-import { gsap, Linear } from "gsap";
-import { IDesktop, isSmallScreen } from "pages";
+const FINE_POINTER = "(hover: hover) and (pointer: fine)";
 
-const CURSOR_STYLES = {
-  CURSOR: "fixed hidden bg-white w-4 h-4 select-none pointer-events-none z-50",
-  FOLLOWER: "fixed hidden h-8 w-8 select-none pointer-events-none z-50",
-};
+const Cursor = () => {
+  const fine = useMediaQuery(FINE_POINTER);
+  const [enabled, setEnabled] = useState(false);
+  const [hovering, setHovering] = useState(false);
+  const [pressing, setPressing] = useState(false);
 
-const Cursor = ({ isDesktop }: IDesktop) => {
-  const cursor: MutableRefObject<HTMLDivElement> = useRef(null);
-  const follower: MutableRefObject<HTMLDivElement> = useRef(null);
-
-  const onHover = () => {
-    gsap.to(cursor.current, {
-      scale: 0.5,
-      duration: 0.3,
-    });
-    gsap.to(follower.current, {
-      scale: 3,
-      duration: 0.3,
-    });
-  };
-
-  const onUnhover = () => {
-    gsap.to(cursor.current, {
-      scale: 1,
-      duration: 0.3,
-    });
-    gsap.to(follower.current, {
-      scale: 1,
-      duration: 0.3,
-    });
-  };
-
-  const moveCircle = (e: MouseEvent) => {
-    gsap.to(cursor.current, {
-      x: e.clientX,
-      y: e.clientY,
-      duration: 0.1,
-      ease: Linear.easeNone,
-    });
-    gsap.to(follower.current, {
-      x: e.clientX,
-      y: e.clientY,
-      duration: 0.3,
-      ease: Linear.easeNone,
-    });
-  };
-
-  const initCursorAnimation = () => {
-    follower.current.classList.remove("hidden");
-    cursor.current.classList.remove("hidden");
-
-    document.addEventListener("mousemove", moveCircle);
-
-    document.querySelectorAll(".link").forEach((el) => {
-      el.addEventListener("mouseenter", onHover);
-      el.addEventListener("mouseleave", onUnhover);
-    });
-  };
+  const x = useMotionValue(-100);
+  const y = useMotionValue(-100);
+  const ringX = useSpring(x, { stiffness: 280, damping: 28, mass: 0.4 });
+  const ringY = useSpring(y, { stiffness: 280, damping: 28, mass: 0.4 });
 
   useEffect(() => {
-    if (isDesktop && !isSmallScreen()) {
-      initCursorAnimation();
-    }
-  }, [cursor, follower, isDesktop]);
+    setEnabled(fine && prefersMotion());
+  }, [fine]);
+
+  useEffect(() => {
+    if (!enabled) return;
+
+    const root = document.documentElement;
+    root.classList.add("custom-cursor");
+
+    const onMove = (e: MouseEvent) => {
+      x.set(e.clientX);
+      y.set(e.clientY);
+    };
+
+    const interactive = 'a, button, [role="button"], input, textarea, select, label, summary, [data-cursor="hover"]';
+
+    const onOver = (e: MouseEvent) => {
+      const t = e.target as Element | null;
+      if (t?.closest(interactive)) setHovering(true);
+    };
+    const onOut = (e: MouseEvent) => {
+      const t = e.target as Element | null;
+      if (t?.closest(interactive)) setHovering(false);
+    };
+    const onDown = () => setPressing(true);
+    const onUp = () => setPressing(false);
+
+    document.addEventListener("mousemove", onMove);
+    document.addEventListener("mouseover", onOver);
+    document.addEventListener("mouseout", onOut);
+    document.addEventListener("mousedown", onDown);
+    document.addEventListener("mouseup", onUp);
+
+    return () => {
+      root.classList.remove("custom-cursor");
+      document.removeEventListener("mousemove", onMove);
+      document.removeEventListener("mouseover", onOver);
+      document.removeEventListener("mouseout", onOut);
+      document.removeEventListener("mousedown", onDown);
+      document.removeEventListener("mouseup", onUp);
+    };
+  }, [enabled, x, y]);
+
+  if (!enabled) return null;
 
   return (
-    <>
-      <div
-        ref={cursor}
-        className={`${styles.cursor} ${CURSOR_STYLES.CURSOR}`}
-      ></div>
-      <div
-        ref={follower}
-        className={`${styles.cursorFollower} ${CURSOR_STYLES.FOLLOWER}`}
-      ></div>
+  <>
+      <motion.div
+        className="pointer-events-none fixed left-0 top-0 z-[100] size-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white mix-blend-difference"
+        style={{ x, y }}
+        animate={{ scale: pressing ? 0.6 : 1 }}
+        transition={{ duration: 0.12 }}
+        aria-hidden="true"
+      />
+      <motion.div
+        className={cn(
+          "pointer-events-none fixed left-0 top-0 z-[99] -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/35 mix-blend-difference",
+          hovering ? "size-11 border-white/55" : "size-8"
+        )}
+        style={{ x: ringX, y: ringY }}
+        animate={{ scale: pressing ? 0.85 : 1 }}
+        transition={{ type: "spring", stiffness: 400, damping: 28 }}
+        aria-hidden="true"
+      />
     </>
   );
 };

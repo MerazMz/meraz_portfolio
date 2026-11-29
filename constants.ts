@@ -9,7 +9,13 @@ export const METADATA = {
   description:
     "I bridge the gap between design and development. I take responsibility to craft an aesthetic user experience using modern frontend architecture.",
   siteUrl: "https://merajhaque.net/",
+  ogImage: "/preview.jpg",
+  name: "Meraj Haque",
+  role: "Full Stack Developer & Designer",
+  location: "Jalandhar, Punjab, India",
 };
+
+export const RESUME_URL = "/Meraj_Haque.pdf";
 
 export const MENULINKS = [
   {
@@ -42,6 +48,7 @@ export const TYPED_STRINGS = [
 ];
 
 export const EMAIL = "merazhaque74663@gmail.com";
+export const CARD_EMAIL = "hello@meraz.me";
 
 export const SOCIAL_LINKS = {
   github: "https://github.com/MerazMz",
@@ -133,6 +140,11 @@ export const SKILLS = {
   ],
   devops: [
     "docker",
+    "kubernetes",
+    "terraform",
+    "aws",
+    "jenkins",
+    "linux",
     "git",
     "github",
   ],

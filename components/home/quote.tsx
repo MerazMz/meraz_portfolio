@@ -5,62 +5,54 @@
 // License text available at https://opensource.org/licenses/MIT
 
 import { gsap, Linear } from "gsap";
-import React, { MutableRefObject, useEffect, useRef, useState } from "react";
 import { ScrollTrigger } from "gsap/dist/ScrollTrigger";
+import { useEffect, useRef } from "react";
+import { prefersMotion } from "@/lib/motion";
 
 const QuoteSection = () => {
-  const quoteRef: MutableRefObject<HTMLDivElement> = useRef(null);
-  const targetSection: MutableRefObject<HTMLDivElement> = useRef(null);
+  const quoteRef = useRef<HTMLParagraphElement>(null);
+  const targetSection = useRef<HTMLElement>(null);
 
-  const [willChange, setwillChange] = useState(false);
+  useEffect(() => {
+    const strong = quoteRef.current?.querySelector(".text-strong");
+    if (!prefersMotion() || !strong) {
+      if (strong) (strong as HTMLElement).style.backgroundPositionX = "100%";
+      return;
+    }
 
-  const initQuoteAnimation = (
-    quoteRef: MutableRefObject<HTMLDivElement>,
-    targetSection: MutableRefObject<HTMLDivElement>
-  ): ScrollTrigger => {
     const timeline = gsap.timeline({ defaults: { ease: Linear.easeNone } });
     timeline
       .from(quoteRef.current, { opacity: 0, duration: 2 })
-      .to(quoteRef.current.querySelector(".text-strong"), {
-        backgroundPositionX: "100%",
-        duration: 1,
-      });
+      .to(strong, { backgroundPositionX: "100%", duration: 1 });
 
-    return ScrollTrigger.create({
+    const trigger = ScrollTrigger.create({
       trigger: targetSection.current,
-      start: "center bottom",
-      end: "center center",
+      start: "top center",
+      end: "bottom center",
       scrub: 0,
       animation: timeline,
-      onToggle: (self) => setwillChange(self.isActive),
     });
-  };
 
-  useEffect(() => {
-    const quoteAnimationRef = initQuoteAnimation(quoteRef, targetSection);
-
-    return quoteAnimationRef.kill;
-  }, [quoteRef, targetSection]);
-
-  const renderQuote = (): React.ReactNode => (
-    <div className="tall:py-60 py-72 section-container">
-      <h1
-        ref={quoteRef}
-        className={`font-medium text-4xl md:text-5xl text-center font-outfit ${willChange ? "will-change-opacity" : ""
-          }`}
-      >
-        I have a <span className="text-strong italic font-nyght">strong obsession </span>
-        for attention to detail.
-      </h1>
-    </div>
-  );
+    return () => {
+      trigger.kill();
+      timeline.kill();
+    };
+  }, []);
 
   return (
-    <section
-      className="w-full relative select-none min-h-screen overflow-hidden flex items-center justify-center"
-      ref={targetSection}
-    >
-      {renderQuote()}
+    <section ref={targetSection} aria-label="Philosophy" className="relative h-[160vh] md:h-[180vh] lg:h-[200vh]">
+      <div className="sticky top-0 z-20 flex h-[100svh] w-full items-center justify-center bg-bg">
+        <div className="section-container flex w-full justify-center px-[var(--gutter)]">
+          <p
+            ref={quoteRef}
+            className="max-w-[18ch] text-center font-outfit font-medium text-fg text-balance"
+            style={{ fontSize: "clamp(2rem, 5.6vw, 4.5rem)", lineHeight: 1.08, letterSpacing: "-0.03em" }}
+          >
+            I have a <span className="text-strong font-nyght font-normal italic">strong obsession</span> for attention to
+            detail.
+          </p>
+        </div>
+      </div>
     </section>
   );
 };

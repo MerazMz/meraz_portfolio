@@ -1,85 +1,44 @@
-import { SVGProps } from "react"
-export interface AndroidProps extends SVGProps<SVGSVGElement> {
-    src?: string
-    videoSrc?: string
-}
+import Image, { type StaticImageData } from "next/image";
+import { cn } from "@/utils";
 
-export function Android({ src, videoSrc, ...props }: AndroidProps) {
-    return (
-        <svg
-            viewBox="0 0 433 882"
-            className="w-full h-full"
-            xmlns="http://www.w3.org/2000/svg"
-            {...props}
-        >
-            <path
-                d="M376 153H378C379.105 153 380 153.895 380 155V249C380 250.105 379.105 251 378 251H376V153Z"
-                className="fill-[#E5E5E5] dark:fill-[#404040]"
+type IPhoneProps = {
+  src: StaticImageData | string;
+  alt?: string;
+  className?: string;
+  sizes?: string;
+};
+
+const TITANIUM = "bg-[linear-gradient(135deg,#8a8a8f_0%,#3a3a3d_22%,#6b6b70_48%,#2c2c2f_74%,#7d7d82_100%)]";
+
+/** iPhone 15 Pro–proportioned mock: titanium frame, side buttons, bezel, Dynamic Island, glass sheen. */
+export function IPhone({ src, alt = "", className, sizes = "(max-width: 768px) 30vw, 12rem" }: IPhoneProps) {
+  return (
+    <div className={cn("relative aspect-[716/1466] w-full", className)}>
+      <span className={cn("absolute -left-[1.6%] top-[17%] h-[4.5%] w-[1.8%] rounded-l-sm", TITANIUM)} aria-hidden="true" />
+      <span className={cn("absolute -left-[1.6%] top-[25%] h-[8.5%] w-[1.8%] rounded-l-sm", TITANIUM)} aria-hidden="true" />
+      <span className={cn("absolute -left-[1.6%] top-[35.5%] h-[8.5%] w-[1.8%] rounded-l-sm", TITANIUM)} aria-hidden="true" />
+      <span className={cn("absolute -right-[1.6%] top-[28%] h-[13%] w-[1.8%] rounded-r-sm", TITANIUM)} aria-hidden="true" />
+
+      <div
+        className={cn(
+          "absolute inset-0 rounded-[17%/8.3%] p-[1.7%] shadow-[0_40px_70px_-25px_rgba(0,0,0,0.95),0_0_0_1px_rgba(255,255,255,0.06)]",
+          TITANIUM
+        )}
+      >
+        <div className="size-full rounded-[15.6%/7.6%] bg-black p-[3.4%] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.05)]">
+          <div className="relative size-full overflow-hidden rounded-[12.6%/6.1%] bg-[#0b0b0b]">
+            <Image src={src} alt={alt} fill sizes={sizes} className="object-cover object-top" draggable={false} />
+            <span
+              className="absolute left-1/2 top-[1.8%] h-[3.7%] w-[31%] -translate-x-1/2 rounded-full bg-black shadow-[0_0_0_1px_rgba(255,255,255,0.04)]"
+              aria-hidden="true"
             />
-
-            <path
-                d="M376 301H378C379.105 301 380 301.895 380 303V351C380 352.105 379.105 353 378 353H376V301Z"
-                className="fill-[#E5E5E5] dark:fill-[#404040]"
+            <span
+              className="pointer-events-none absolute inset-0 bg-[linear-gradient(125deg,rgba(255,255,255,0.14)_0%,rgba(255,255,255,0.03)_28%,transparent_45%)]"
+              aria-hidden="true"
             />
-
-            <path
-                d="M0 42C0 18.8041 18.804 0 42 0H336C359.196 0 378 18.804 378 42V788C378 811.196 359.196 830 336 830H42C18.804 830 0 811.196 0 788V42Z"
-                className="fill-[#E5E5E5] dark:fill-[#404040]"
-            />
-
-            <path
-                d="M2 43C2 22.0132 19.0132 5 40 5H338C358.987 5 376 22.0132 376 43V787C376 807.987 358.987 825 338 825H40C19.0132 825 2 807.987 2 787V43Z"
-                className="fill-white dark:fill-[#262626]"
-            />
-
-            <g clipPath="url(#screen)">
-                <path
-                    d="M9.25 48C9.25 29.3604 24.3604 14.25 43 14.25H335C353.64 14.25 368.75 29.3604 368.75 48V780C368.75 798.64 353.64 813.75 335 813.75H43C24.3604 813.75 9.25 798.64 9.25 780V48Z"
-                    className="fill-[#E5E5E5] stroke-[#E5E5E5] stroke-[0.5] dark:fill-[#404040]"
-                />
-            </g>
-
-            <circle cx="189" cy="28" r="9" className="fill-white dark:fill-[#262626]" />
-            <circle cx="189" cy="28" r="4" className="fill-[#E5E5E5] dark:fill-[#404040]" />
-
-            {/* Image screen */}
-            {src && (
-                <image
-                    href={src}
-                    width="360"
-                    height="800"
-                    x="9"
-                    y="14"
-                    preserveAspectRatio="xMidYMid slice"
-                    clipPath="url(#screen)"
-                />
-            )}
-
-            {/* Video screen */}
-            {videoSrc && (
-                <foreignObject
-                    width="360"
-                    height="800"
-                    x="9"
-                    y="14"
-                    clipPath="url(#screen)"
-                >
-                    <video
-                        className="w-full h-full object-cover"
-                        src={videoSrc}
-                        autoPlay
-                        loop
-                        muted
-                        playsInline
-                    />
-                </foreignObject>
-            )}
-
-            <defs>
-                <clipPath id="screen">
-                    <rect width="360" height="800" rx="33" transform="translate(9 14)" />
-                </clipPath>
-            </defs>
-        </svg>
-    )
+          </div>
+        </div>
+      </div>
+    </div>
+  );
 }
