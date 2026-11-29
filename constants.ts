@@ -11,8 +11,15 @@ export const METADATA = {
   siteUrl: "https://merajhaque.net/",
   ogImage: "/preview.jpg",
   name: "Meraj Haque",
-  role: "Full Stack Developer & Designer",
-  location: "Jalandhar, Punjab, India",
+  role: "DevOps Engineer at Paytm & Full Stack Developer",
+  location: "Noida, Uttar Pradesh, India",
+};
+
+export const CURRENT_ROLE = {
+  title: "DevOps Engineer",
+  company: "Paytm",
+  city: "Noida",
+  status: "DevOps Engineer @ Paytm",
 };
 
 export const RESUME_URL = "/Meraj_Haque.pdf";
@@ -176,6 +183,18 @@ export const TIMELINE: Array<TimelineNodeV2> = [
   },
   {
     type: NodeTypes.CHECKPOINT,
+    title: "Joined Paytm as a DevOps Engineer",
+    size: ItemSize.SMALL,
+    subtitle:
+      "Started my first DevOps role at Paytm in Noida, working on the infrastructure, CI/CD pipelines and cloud systems behind one of India's largest payments platforms.",
+    image: "/paytm/paytm-logo.jpg",
+    imageOnLight: true,
+    slideImage: "/paytm/joining-paytm.jpg",
+    shouldDrawLine: true,
+    alignment: Branch.LEFT,
+  },
+  {
+    type: NodeTypes.CHECKPOINT,
     title: "Leetcode 450 Questions Solved",
     size: ItemSize.SMALL,
     subtitle:
@@ -314,6 +333,8 @@ export interface CheckpointNode {
   subtitle?: string;
   size: ItemSize;
   image?: string;
+  /** The logo has its own white background, so its tile is drawn light. */
+  imageOnLight?: boolean;
   slideImage?: string;
   shouldDrawLine: boolean;
   alignment: Branch;

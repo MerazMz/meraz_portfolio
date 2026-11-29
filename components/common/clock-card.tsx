@@ -15,7 +15,7 @@ const ClockCard = () => {
       <div className="flex flex-1 items-center justify-center py-4">
         <AnalogClock smooth className="aspect-square w-full max-w-[15rem] lg:max-w-[13.5rem] xl:max-w-[15rem]" />
       </div>
-      <p className="text-center font-outfit text-xs uppercase tracking-[0.14em] text-fg-3">Jalandhar · UTC+5:30</p>
+      <p className="text-center font-outfit text-xs uppercase tracking-[0.14em] text-fg-3">Noida · UTC+5:30</p>
     </article>
   );
 };

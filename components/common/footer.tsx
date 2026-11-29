@@ -79,13 +79,36 @@ const Footer = () => {
           ))}
         </div>
 
-        <div className="mt-10 flex flex-col items-center gap-4 border-t border-line-subtle pt-8 sm:flex-row sm:justify-between">
-          <p className="font-outfit text-xs uppercase tracking-[0.12em] text-fg-3">
-            © {new Date().getFullYear()} Meraj Haque. All rights reserved.
-            <span className="ml-2 normal-case tracking-normal tabular-nums" suppressHydrationWarning>
-              {time ? `· ${time} IST` : ""}
-            </span>
-          </p>
+        <div className="mt-10 flex flex-col items-center gap-4 border-t border-line-subtle pt-8 sm:flex-row sm:items-end sm:justify-between">
+          <div className="flex flex-col items-center gap-1.5 text-center sm:items-start sm:text-left">
+            <p className="font-outfit text-xs uppercase tracking-[0.12em] text-fg-3">
+              © {new Date().getFullYear()} Meraj Haque. All rights reserved.
+              <span className="ml-2 normal-case tracking-normal tabular-nums" suppressHydrationWarning>
+                {time ? `· ${time} IST` : ""}
+              </span>
+            </p>
+            <p className="font-outfit text-[10px] leading-snug text-fg-3/80 sm:text-[11px]">
+              Thanks to{" "}
+              <a
+                href="https://www.linkedin.com/in/alphaayush/"
+                target="_blank"
+                rel="noreferrer"
+                className="transition-colors duration-200 fine:hover:text-fg-2"
+              >
+                Ayush Singh
+              </a>{" "}
+              &amp;{" "}
+              <a
+                href="https://parthh.in"
+                target="_blank"
+                rel="noreferrer"
+                className="transition-colors duration-200 fine:hover:text-fg-2"
+              >
+                Parthh
+              </a>{" "}
+              for the portfolio design idea.
+            </p>
+          </div>
           <ul className="flex items-center gap-1" aria-label="Social profiles">
             {Object.entries(SOCIAL_LINKS).map(([key, url]) => {
               const Icon = SOCIAL_ICONS[key];

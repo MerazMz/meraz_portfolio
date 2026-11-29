@@ -111,7 +111,12 @@ const TimelineSection = () => {
                       >
                         <div className="flex items-center gap-3">
                           {item.image ? (
-                            <span className="grid size-10 shrink-0 place-items-center overflow-hidden rounded-xl border border-line bg-white/[0.04] p-1.5">
+                            <span
+                              className={cn(
+                                "grid size-10 shrink-0 place-items-center overflow-hidden rounded-xl border border-line p-1.5",
+                                item.imageOnLight ? "bg-white" : "bg-white/[0.04]"
+                              )}
+                            >
                               <Image src={item.image} alt="" width={28} height={28} className="size-full object-contain" />
                             </span>
                           ) : null}
