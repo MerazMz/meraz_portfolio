@@ -1,16 +1,11 @@
+import Image from "next/image";
 import MarbleSprite from "@/components/ui/cobalt-sprite";
 import { Reveal } from "@/components/ui/reveal";
 
-function AvatarPlaceholder() {
+function Avatar() {
   return (
-    <span
-      className="relative inline-grid size-[0.9em] shrink-0 translate-y-[0.06em] place-items-center overflow-hidden rounded-full border border-white/15 bg-gradient-to-br from-[#3a3a3e] to-[#121214] align-baseline"
-      aria-hidden="true"
-    >
-      <svg viewBox="0 0 24 24" className="size-[70%] translate-y-[12%] text-white/45" fill="currentColor">
-        <circle cx="12" cy="8" r="4.2" />
-        <path d="M3.5 22c.8-4.6 4.2-7.4 8.5-7.4s7.7 2.8 8.5 7.4z" />
-      </svg>
+    <span className="relative inline-block size-[0.9em] shrink-0 translate-y-[0.06em] overflow-hidden rounded-full border border-white/15 align-baseline">
+      <Image src="/meraj-avatar.jpg" alt="Meraj Haque" fill sizes="80px" className="object-cover" />
     </span>
   );
 }
@@ -24,7 +19,7 @@ const LetsCreateSection = () => (
         style={{ fontSize: "clamp(1.3rem, 5.2vw, 4.25rem)" }}
       >
         <span className="flex items-center gap-[0.22em] text-fg">
-          <AvatarPlaceholder />
+          <Avatar />
           Let&apos;s create
         </span>
         <span className="block text-[#7c7c7c]">something real.</span>

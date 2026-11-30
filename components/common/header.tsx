@@ -12,6 +12,7 @@ import Menu from "@/components/common/menu";
 import { MenuIcon } from "@/components/ui/menu-icon";
 import { ButtonLink } from "@/components/ui/button";
 import { useActiveSection } from "@/hooks/useActiveSection";
+import { useSectionHref } from "@/hooks/useSectionHref";
 import { motionTokens } from "@/lib/motion";
 import { cn } from "@/utils";
 import { MENULINKS, RESUME_URL } from "../../constants";
@@ -22,8 +23,10 @@ const Header = () => {
   const [menuVisible, setMenuVisible] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [paletteOpen, setPaletteOpen] = useState(false);
-  const active = useActiveSection(SECTION_IDS);
+  const sectionInView = useActiveSection(SECTION_IDS);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const { href, isHome } = useSectionHref();
+  const active = isHome ? sectionInView : "";
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -63,7 +66,7 @@ const Header = () => {
               : "border-transparent bg-transparent"
           )}
         >
-          <a href="#home" className="relative z-10 flex shrink-0 items-center gap-2.5 rounded-full" aria-label="Meraj Haque, back to top">
+          <a href={href("home")} className="relative z-10 flex shrink-0 items-center gap-2.5 rounded-full" aria-label="Meraj Haque, back to top">
             <Image src="/logo.svg" alt="" width={22} height={22} priority />
             <span className="font-outfit text-[15px] font-medium tracking-tight text-fg">
               Meraj<span className="text-fg-3">.</span>
@@ -80,7 +83,7 @@ const Header = () => {
                 return (
                   <li key={link.ref}>
                     <a
-                      href={`#${link.ref}`}
+                      href={href(link.ref)}
                       aria-current={isActive ? "true" : undefined}
                       className={cn(
                         "relative inline-flex h-9 items-center rounded-full px-3.5 font-outfit text-[13px] transition-colors duration-200 lg:px-4",

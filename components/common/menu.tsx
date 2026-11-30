@@ -8,6 +8,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useRef } from "react";
 import { ButtonLink } from "@/components/ui/button";
 import { SOCIAL_ICONS, SOCIAL_LABELS } from "@/components/ui/icons";
+import { useSectionHref } from "@/hooks/useSectionHref";
 import { motionTokens } from "@/lib/motion";
 import { cn } from "@/utils";
 import { EMAIL, MENULINKS, RESUME_URL, SOCIAL_LINKS } from "../../constants";
@@ -20,6 +21,7 @@ type MenuProps = {
 
 const Menu = ({ open, onClose, active }: MenuProps) => {
   const panelRef = useRef<HTMLDivElement>(null);
+  const { href } = useSectionHref();
 
   useEffect(() => {
     if (!open) return;
@@ -77,7 +79,7 @@ const Menu = ({ open, onClose, active }: MenuProps) => {
                   transition={{ duration: 0.5, ease: motionTokens.ease.enter, delay: 0.05 + i * 0.05 }}
                 >
                   <a
-                    href={`#${link.ref}`}
+                    href={href(link.ref)}
                     onClick={onClose}
                     aria-current={active === link.ref ? "true" : undefined}
                     className={cn(

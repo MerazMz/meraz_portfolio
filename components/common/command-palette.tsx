@@ -1,3 +1,4 @@
+import { useRouter } from "next/router";
 import { useCallback, useEffect, useState, type ReactNode } from "react";
 import {
   ArrowDown,
@@ -12,6 +13,7 @@ import {
   House,
   Layers,
   Mail,
+  PenLine,
   ScanSearch,
   Search,
   X,
@@ -64,6 +66,7 @@ const PAGES = [
   { id: "skills", title: "Skills", hint: "My tech stack", icon: Layers },
   { id: "timeline", title: "Timeline", hint: "My journey so far", icon: History },
   { id: "contact", title: "Contact", hint: "Get in touch", icon: Mail },
+  { id: "guestbook", title: "Guestbook", hint: "Leave a signature", icon: PenLine, path: "/guestbook" },
 ];
 
 const LINKS = [
@@ -99,6 +102,7 @@ type CommandPaletteProps = { open: boolean; onOpenChange: (open: boolean) => voi
 
 export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
   const platform = usePlatform();
+  const router = useRouter();
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
@@ -124,8 +128,12 @@ export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
   }, [open]);
 
   const goTo = useCallback(
-    (id: string) => {
+    (id: string, path?: string) => {
       onOpenChange(false);
+      if (path || router.pathname !== "/") {
+        router.push(path ?? `/#${id}`);
+        return;
+      }
       // wait for the dialog to release its scroll lock before scrolling
       window.setTimeout(() => {
         const el = document.getElementById(id);
@@ -136,7 +144,7 @@ export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
         else el.scrollIntoView({ behavior: "smooth" });
       }, 180);
     },
-    [onOpenChange]
+    [onOpenChange, router]
   );
 
   const openLink = useCallback(
@@ -185,8 +193,8 @@ export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
         <CommandEmpty>No results found.</CommandEmpty>
 
         <CommandGroup heading="Pages">
-          {PAGES.map(({ id, title, hint, icon: Icon }) => (
-            <CommandItem key={id} value={`${title} ${hint}`} onSelect={() => goTo(id)}>
+          {PAGES.map(({ id, title, hint, icon: Icon, path }) => (
+            <CommandItem key={id} value={`${title} ${hint}`} onSelect={() => goTo(id, path)}>
               <ItemBody icon={<Icon className="size-4" />} title={title} hint={hint} />
             </CommandItem>
           ))}

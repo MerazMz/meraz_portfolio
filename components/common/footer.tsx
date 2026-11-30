@@ -8,7 +8,10 @@ type FooterLink = { label: string; href: string; external?: boolean };
 const COLUMNS: { title: string; links: FooterLink[] }[] = [
   {
     title: "General",
-    links: MENULINKS.map((l) => ({ label: l.name, href: `#${l.ref}` })),
+    links: [
+      ...MENULINKS.map((l) => ({ label: l.name, href: `/#${l.ref}` })),
+      { label: "Guestbook", href: "/guestbook" },
+    ],
   },
   {
     title: "Projects",
