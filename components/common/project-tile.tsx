@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { ProjectPreview } from "@/components/common/project-preview";
 import { ButtonLink } from "@/components/ui/button";
 import { ArrowUpRightIcon, GithubIcon } from "@/components/ui/icons";
 import { cn } from "@/utils";
@@ -25,7 +26,7 @@ type ProjectTileProps = {
 };
 
 const ProjectTile = ({ project, index, total, className }: ProjectTileProps) => {
-  const { name, tech, image, description, url, githubUrl, gradient } = project;
+  const { name, tech, description, url, githubUrl, gradient } = project;
   const hasSource = githubUrl && githubUrl !== url && githubUrl.includes("github.com");
 
   return (
@@ -97,21 +98,7 @@ const ProjectTile = ({ project, index, total, className }: ProjectTileProps) => 
         aria-hidden="true"
         className="relative order-1 block p-2 sm:p-3 md:order-2 md:pl-0"
       >
-        <div className="relative h-full min-h-[14rem] overflow-hidden rounded-[18px] border border-line-subtle bg-raised xs:min-h-[17rem] sm:min-h-[20rem] md:min-h-[24rem]">
-          <div className="absolute inset-x-0 top-0 z-10 flex h-8 items-center gap-1.5 border-b border-line-subtle bg-black/70 px-3 backdrop-blur">
-            <span className="size-2 rounded-full bg-line-strong" />
-            <span className="size-2 rounded-full bg-line-strong" />
-            <span className="size-2 rounded-full bg-line-strong" />
-            <span className="ml-3 truncate font-outfit text-[11px] text-fg-3">{url.replace(/^https?:\/\//, "").replace(/\/$/, "")}</span>
-          </div>
-          <Image
-            src={image}
-            alt=""
-            fill
-            sizes="(max-width: 768px) 100vw, (max-width: 1440px) 55vw, 800px"
-            className="object-cover object-top pt-8 transition-[object-position,transform] duration-[3500ms] ease-in-out fine:group-hover/card:object-bottom motion-reduce:transition-none"
-          />
-        </div>
+        <ProjectPreview project={project} />
       </a>
     </article>
   );
