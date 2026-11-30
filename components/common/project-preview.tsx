@@ -78,7 +78,7 @@ export function ProjectPreview({ project, className }: ProjectPreviewProps) {
             />
           </span>
           <div className={cn("absolute left-1/2 top-[3.75rem] w-[52%] max-w-[17rem] -translate-x-1/2 sm:top-16 sm:w-[42%] md:w-[50%]", LIFT)}>
-            <IPhone src={image} fit="width" sizes="(max-width: 768px) 55vw, 18rem" />
+            <IPhone src={image} fit="width" statusBar sizes="(max-width: 768px) 55vw, 18rem" />
           </div>
         </>
       )}

@@ -4,9 +4,9 @@ import { useRef } from "react";
 import { IPhone } from "./iphone";
 import { ArrowUpRightIcon } from "@/components/ui/icons";
 import { PROJECTS } from "../../constants";
-import prolance1 from "../../public/prolance1.jpeg";
-import prolance2 from "../../public/prolance2.jpeg";
-import prolance3 from "../../public/prolance3.jpeg";
+import prolance1 from "../../public/prolance-featured-1.jpg";
+import prolance2 from "../../public/prolance-featured-2.jpg";
+import prolance3 from "../../public/prolance-featured-3.jpg";
 
 const prolance = PROJECTS.find((p) => p.name === "Prolance");
 
@@ -33,7 +33,7 @@ function RisingPhone({ src, from, to, front, progress }: (typeof PHONES)[number]
       }
       style={{ x, y, rotate }}
     >
-      <IPhone src={src} />
+      <IPhone src={src} fit="width" statusBar />
     </motion.div>
   );
 }
