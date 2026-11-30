@@ -10,20 +10,29 @@ import prolance3 from "../../public/prolance3.jpeg";
 
 const prolance = PROJECTS.find((p) => p.name === "Prolance");
 
-/** Fanned start pose per phone; every value eases to 0 so the three end level and upright. */
-const PHONES: { src: StaticImageData; from: { x: string; y: string; rotate: number } }[] = [
-  { src: prolance2, from: { x: "18%", y: "42%", rotate: -14 } },
-  { src: prolance1, from: { x: "0%", y: "26%", rotate: 0 } },
-  { src: prolance3, from: { x: "-18%", y: "42%", rotate: 14 } },
+type Pose = { x: string; y: string; rotate: number };
+
+/** Each phone rises from `from` into a fanned `to`: centre in front, sides lower and tilted outward. */
+const PHONES: { src: StaticImageData; from: Pose; to: Pose; front?: boolean }[] = [
+  { src: prolance2, from: { x: "30%", y: "55%", rotate: -20 }, to: { x: "20%", y: "18%", rotate: -10 } },
+  { src: prolance1, from: { x: "0%", y: "34%", rotate: 0 }, to: { x: "0%", y: "0%", rotate: 0 }, front: true },
+  { src: prolance3, from: { x: "-30%", y: "55%", rotate: 20 }, to: { x: "-20%", y: "18%", rotate: 10 } },
 ];
 
-function RisingPhone({ src, from, progress }: { src: StaticImageData; from: (typeof PHONES)[number]["from"]; progress: MotionValue<number> }) {
-  const x = useTransform(progress, [0, 1], [from.x, "0%"]);
-  const y = useTransform(progress, [0, 1], [from.y, "0%"]);
-  const rotate = useTransform(progress, [0, 1], [from.rotate, 0]);
+function RisingPhone({ src, from, to, front, progress }: (typeof PHONES)[number] & { progress: MotionValue<number> }) {
+  const x = useTransform(progress, [0, 1], [from.x, to.x]);
+  const y = useTransform(progress, [0, 1], [from.y, to.y]);
+  const rotate = useTransform(progress, [0, 1], [from.rotate, to.rotate]);
 
   return (
-    <motion.div className="w-[26%] max-w-[10.5rem] origin-bottom will-change-transform" style={{ x, y, rotate }}>
+    <motion.div
+      className={
+        front
+          ? "relative z-10 w-[30%] max-w-[12rem] will-change-transform"
+          : "relative w-[27%] max-w-[10.75rem] will-change-transform"
+      }
+      style={{ x, y, rotate }}
+    >
       <IPhone src={src} />
     </motion.div>
   );
@@ -62,11 +71,11 @@ const Card5 = () => {
       </div>
 
       <div
-        className="relative mt-auto flex h-[12rem] items-start justify-center gap-[3%] overflow-hidden px-[4%] pt-3 sm:h-[14rem] lg:h-[15.5rem]"
+        className="relative mt-auto flex h-[13rem] items-start justify-center overflow-hidden px-[4%] pt-4 sm:h-[15rem] lg:h-[17rem]"
         aria-hidden="true"
       >
         {PHONES.map((phone) => (
-          <RisingPhone key={phone.src.src} src={phone.src} from={phone.from} progress={progress} />
+          <RisingPhone key={phone.src.src} {...phone} progress={progress} />
         ))}
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-surface to-transparent" />
       </div>

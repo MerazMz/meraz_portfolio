@@ -2,7 +2,7 @@ import { ButtonLink } from "@/components/ui/button";
 import { CopyEmail } from "@/components/ui/copy-email";
 import { ArrowUpRightIcon, MailIcon } from "@/components/ui/icons";
 import { useVisitorCount } from "@/hooks/useVisitorCount";
-import { CARD_EMAIL, RESUME_URL } from "../../constants";
+import { CARD_EMAIL, CURRENT_ROLE, RESUME_URL } from "../../constants";
 
 const Card3 = () => {
   const visitorCount = useVisitorCount();
@@ -12,7 +12,7 @@ const Card3 = () => {
       <div className="flex flex-wrap items-center justify-between gap-2">
         <span className="inline-flex h-8 items-center gap-2 rounded-full border border-line px-3 font-outfit text-xs text-fg-2">
           <span className="size-1.5 rounded-full bg-success" aria-hidden="true" />
-          Available for work
+          {CURRENT_ROLE.status}
         </span>
         {visitorCount !== null ? (
           <span

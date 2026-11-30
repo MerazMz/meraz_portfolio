@@ -18,7 +18,7 @@ const PortfolioCard = () => {
         </h3>
         <p className="mt-1.5 flex items-center gap-1.5 font-outfit text-xs uppercase tracking-[0.14em] text-fg-3">
           <MapPinIcon size={13} />
-          Jalandhar, IN
+          Noida, IN
           <span aria-hidden="true">·</span>
           <time className="tabular-nums" suppressHydrationWarning>
             {time || "--:-- --"}

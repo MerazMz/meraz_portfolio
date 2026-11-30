@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { LayersIcon, MapPinIcon } from "@/components/ui/icons";
 import { motionTokens } from "@/lib/motion";
+import { CURRENT_ROLE } from "../../constants";
 
 const NAME = "MERAJ";
 
@@ -26,10 +27,10 @@ const Hero2 = () => {
             <span className="absolute inline-flex size-full animate-ping rounded-full bg-success opacity-60" />
             <span className="relative inline-flex size-1.5 rounded-full bg-success" />
           </span>
-          Available for work
+          {CURRENT_ROLE.status}
         </motion.p>
 
-        <h1 className="sr-only">Meraj Haque, full stack developer and designer</h1>
+        <h1 className="sr-only">Meraj Haque, DevOps engineer at Paytm and full stack developer</h1>
         <div
           aria-hidden="true"
           className="flex select-none justify-center font-outfit font-black leading-[0.82] tracking-[-0.055em] text-fg"
@@ -72,8 +73,8 @@ const Hero2 = () => {
       >
         <div className="flex flex-col items-start gap-1.5">
           <MapPinIcon size={16} className="mb-1 text-success" />
-          <p className="font-outfit text-[11px] font-medium uppercase tracking-[0.18em] text-fg sm:text-xs">Based in Jalandhar,</p>
-          <p className="font-outfit text-[10px] uppercase tracking-[0.2em] text-fg-3 sm:text-[11px]">Punjab, India</p>
+          <p className="font-outfit text-[11px] font-medium uppercase tracking-[0.18em] text-fg sm:text-xs">Based in Noida,</p>
+          <p className="font-outfit text-[10px] uppercase tracking-[0.2em] text-fg-3 sm:text-[11px]">India</p>
         </div>
 
         <a
@@ -88,8 +89,8 @@ const Hero2 = () => {
 
         <div className="flex flex-col items-end gap-1.5 text-right">
           <LayersIcon size={16} className="mb-1 text-accent" />
-          <p className="font-outfit text-[11px] font-medium uppercase tracking-[0.18em] text-fg sm:text-xs">Full stack dev,</p>
-          <p className="font-outfit text-[10px] uppercase tracking-[0.2em] text-fg-3 sm:text-[11px]">&amp; Designer</p>
+          <p className="font-outfit text-[11px] font-medium uppercase tracking-[0.18em] text-fg sm:text-xs">DevOps Engineer</p>
+          <p className="font-outfit text-[10px] uppercase tracking-[0.2em] text-fg-3 sm:text-[11px]">&amp; Full Stack</p>
         </div>
       </motion.div>
     </section>

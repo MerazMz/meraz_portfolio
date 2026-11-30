@@ -22,7 +22,7 @@ function istAngles(withMs: boolean) {
   };
 }
 
-/** Analog clock showing Jalandhar time. It only animates while on screen. */
+/** Analog clock showing Noida time. It only animates while on screen. */
 const AnalogClock = ({ id = "clock", running = true, smooth = false, className }: AnalogClockProps) => {
   const [mounted, setMounted] = useState(false);
   const shadowId = `${id}-hand-shadow`;
@@ -78,7 +78,7 @@ const AnalogClock = ({ id = "clock", running = true, smooth = false, className }
       viewBox="-100 -100 200 200"
       className={className}
       role="img"
-      aria-label="Analog clock showing the time in Jalandhar"
+      aria-label="Analog clock showing the time in Noida"
     >
       <defs>
         <filter id={shadowId} x="-30%" y="-30%" width="160%" height="160%">

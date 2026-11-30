@@ -20,7 +20,9 @@ import QuoteSection from "@/components/home/quote";
 import SkillsSection from "@/components/home/skills";
 import TimelineSection from "@/components/home/timeline";
 import CollaborationSection from "@/components/home/collaboration";
+import ConnectRow from "@/components/home/connect-row";
 import LetsCreateSection from "@/components/home/lets-create";
+import { PaytmPopup } from "@/components/common/paytm-popup";
 
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);
@@ -47,9 +49,11 @@ export default function Home() {
         <SkillsSection />
         <TimelineSection />
         <CollaborationSection />
+        <ConnectRow />
         <LetsCreateSection />
       </main>
       <Footer />
+      <PaytmPopup />
       <Analytics />
     </Layout>
   );

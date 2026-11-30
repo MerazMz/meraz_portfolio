@@ -16,7 +16,8 @@ const personSchema = {
   jobTitle: METADATA.role,
   url: METADATA.siteUrl,
   image: ogImage,
-  address: { "@type": "PostalAddress", addressLocality: "Jalandhar", addressRegion: "Punjab", addressCountry: "IN" },
+  worksFor: { "@type": "Organization", name: "Paytm", url: "https://paytm.com" },
+  address: { "@type": "PostalAddress", addressLocality: "Noida", addressRegion: "Uttar Pradesh", addressCountry: "IN" },
   sameAs: Object.values(SOCIAL_LINKS),
 };
 
