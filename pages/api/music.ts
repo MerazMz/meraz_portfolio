@@ -116,6 +116,11 @@ async function lastPlayed(cookie: string): Promise<MusicTrack | null> {
   if (!res.ok) throw new Error(`YouTube Music ${res.status}`);
 
   const data = await res.json();
+  const loggedIn = data?.responseContext?.serviceTrackingParams
+    ?.flatMap((p: { params?: { key: string; value: string }[] }) => p.params ?? [])
+    .find((p: { key: string }) => p.key === "logged_in")?.value;
+  if (loggedIn === "0") throw new Error("YouTube Music treated the request as signed out; YTMUSIC_COOKIE is expired or invalid");
+
   const sections: any[] =
     data?.contents?.singleColumnBrowseResultsRenderer?.tabs?.[0]?.tabRenderer?.content?.sectionListRenderer?.contents ?? [];
 

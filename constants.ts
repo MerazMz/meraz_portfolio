@@ -73,6 +73,8 @@ export interface IProject {
   url: string;
   githubUrl?: string;
   tech: string[];
+  /** Layout the screenshot was captured in; defaults to "phone". */
+  device?: "phone" | "desktop";
 }
 
 export const PROJECTS: IProject[] = [
@@ -103,6 +105,7 @@ export const PROJECTS: IProject[] = [
     description: "An AI-powered chatbot for basic medical queries — my first hands-on ML + web integration project.",
     gradient: ["#1F6582", "#1ABCFE"],
     url: "https://medibot.meraz.me",
+    device: "desktop",
     githubUrl: "https://github.com/MerazMz/MediBot",
     tech: ["HTML", "php", "tailwind"],
   },
